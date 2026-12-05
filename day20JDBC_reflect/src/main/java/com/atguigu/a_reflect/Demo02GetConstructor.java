@@ -3,6 +3,8 @@ package com.atguigu.a_reflect;
 import org.junit.Test;
 
 import java.lang.reflect.Constructor;
+
+//利用反射获取构造
 /*
 Class类中的方法:
   Constructor<?>[] getDeclaredConstructors() 获取所有的构造包括public以及private
@@ -40,7 +42,7 @@ public class Demo02GetConstructor {
         System.out.println(dc);
         //public com.atguigu.a_reflect.Person() 这样只能拿到无参构造!
         
-        //创建对象
+        //创建对象(创建实例)
         Person person = dc.newInstance();
         //tips:↑相当于Person person = new Person()
 
@@ -55,6 +57,7 @@ public class Demo02GetConstructor {
     @Test
     public void test03() throws Exception{
         Class<Person> pClass = Person.class;
+        //创建实例
         Constructor<Person> dc = pClass.getDeclaredConstructor(String.class, int.class);
 
         Person p1= dc.newInstance("张三", 18);//相当于Person p1 = new Person("张三",18)
@@ -63,6 +66,7 @@ public class Demo02GetConstructor {
 
     }
 
+    //注意test04会报错
     @Test
     public void test04() throws Exception{
         Class<Person> pClass = Person.class;
@@ -72,7 +76,7 @@ public class Demo02GetConstructor {
         System.out.println(p1);
         //报错,为啥呢,因为是私有的,这相当于直接new了一个私有的,这样不行
     }
-
+    //test05解决test04的问题
     @Test
     public void test05() throws Exception{
         Class<Person> pClass = Person.class;
